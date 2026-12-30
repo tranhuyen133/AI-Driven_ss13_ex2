@@ -1,0 +1,46 @@
+
+> test
+> node --test
+
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (8.786084ms)
+  ✔ rejects invalid booking payloads with 400 (6.526458ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (6.145875ms)
+  ✔ handles weekly recurring bookings, validation, and partial conflicts (4.858167ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (4.661833ms)
+  ✔ cancels following occurrences in a weekly series (4.144958ms)
+  ✔ returns 404 when cancelling a non-existent booking (1.012167ms)
+  ✔ (1) allows cancelling a booking that starts in the future (4.450375ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (5.573459ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (3.728792ms)
+  ✔ returns 404 when rescheduling a non-existent booking (0.647834ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (4.905ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (3.769583ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (4.498041ms)
+✔ Booking API (204.740917ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (0.475334ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.075458ms)
+  ✔ addDaysISO adds days across month and year boundaries (46.070709ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.540542ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.096ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.132541ms)
+  ✔ reads the current time as Vietnam time on any machine (0.111208ms)
+✔ date helpers (48.668ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON (7.417416ms)
+  ✔ rejects a title made of spaces only (1.362375ms)
+  ✔ rejects a date that does not exist (1.726542ms)
+  ✔ rejects a room that does not exist (1.078709ms)
+  ✔ moves a booking to a free time (4.399125ms)
+  ✔ refuses to move a booking onto another one (5.234834ms)
+  ✔ rejects oversized booking payload with 413 (1.676167ms)
+✔ Booking API safety (143.501291ms)
+ℹ tests 28
+ℹ suites 3
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.963042

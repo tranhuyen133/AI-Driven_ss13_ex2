@@ -1,0 +1,6 @@
+1. Large payload (2MB): 201 { ok: true }
+2. weeks=100: 400 { error: 'Số tuần lặp phải là số nguyên từ 2 đến 12' }
+3. SQLi owner: 200 rows: 0
+6. Past date (2020-01-01): 201 { ok: true }
+7. Cancel twice: first= 200 second= 200 { ok: true, id: 6, status: 'cancelled', cancelledIds: [] }
+8. Non-existent roomId=99999: 400 { error: 'Thông tin chưa hợp lệ' }
